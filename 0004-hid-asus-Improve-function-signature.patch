@@ -20,6 +20,22 @@ index 3b3ae9e5b4ae..16bf3512a43b 100644
  	if (!dmabuf)
  		return -ENOMEM;
  
+@@ -1777,15 +1777,6 @@ static int __maybe_unused asus_suspend(s
+ 
+ 	return ret;
+ }
+-
+-static int __maybe_unused asus_resume(struct hid_device *hdev)
+-{
+-	struct asus_drvdata *drvdata = hid_get_drvdata(hdev);
+-
+-	int ret = 0;
+-
+-	return ret;
+-}
+ #endif
+ 
+ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
 -- 
 2.42.0
 
