@@ -884,15 +884,22 @@ index e7993d74f822..e745717a4a36 100644
  	 * Note bind to the HID_GROUP_GENERIC group, so that we only bind to the keyboard
  	 * part, while letting hid-multitouch.c handle the touchpad.
  	 */
-@@ -1301,6 +2085,8 @@ static struct hid_driver asus_driver = {
+@@ -1337,11 +2121,12 @@ static struct hid_driver asus_driver = {
  	.input_configured       = asus_input_configured,
  #ifdef CONFIG_PM
  	.reset_resume           = asus_reset_resume,
-+	.resume					= asus_resume,
-+	.suspend				= asus_suspend,
+-	.resume					= asus_resume,
++	.resume                 = asus_resume,
++	.suspend                = asus_suspend,
  #endif
  	.event			= asus_event,
  	.raw_event		= asus_raw_event
+ };
+ module_hid_driver(asus_driver);
+ 
+-MODULE_LICENSE("GPL");
+\ Kein Zeilenumbruch am Dateiende.
++MODULE_LICENSE("GPL");
 -- 
 2.42.0
 

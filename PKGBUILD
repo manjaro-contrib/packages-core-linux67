@@ -5,12 +5,12 @@
 # Thomas Baechler <thomas@archlinux.org>
 
 _basekernel=6.7
-_rc=rc2
+_rc=rc3
 _basever=${_basekernel//.}
 _kernelname=-MANJARO
 pkgbase=linux${_basever}
 pkgname=("$pkgbase" "$pkgbase-headers")
-pkgver=6.7.0rc2
+pkgver=6.7.0rc3
 pkgrel=1
 arch=('x86_64')
 url="https://www.kernel.org/"
@@ -22,17 +22,13 @@ source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}-${_rc}.tar.gz
         config
         # Upstream Patches
         # ARCH Patches
-#        0101-ZEN_Add_sysctl_and_CONFIG_to_disallow_unprivileged_CLONE_NEWUSER.patch
+        0101-ZEN_Add_sysctl_and_CONFIG_to_disallow_unprivileged_CLONE_NEWUSER.patch
         0102-drivers-firmware-skip-simpledrm-if-nvidia-drm.modese.patch
         # MANJARO Patches
         0201-asus-ally-asus-hid.patch
         0202-mt7921e_Perform_FLR_to_recovery_the_device.patch
         # Realtek patch
         0999-patch_realtek.patch
-        # AMD GPU reset patches
-#        0301-drm-Add_GPU_reset_sysfs_event.patch
-#        0302-drm-amdgpu-add_work_function_for_GPU_reset_event.patch
-#        0303-drm-amdgpu-schedule_GPU_reset_event_work_function.patch
         # No overrides ROG ally <= 323 BIOS
         0001-ALSA-hda-cs35l41-Support-ASUS-2023-laptops-with-miss.patch
         0001-ALSA-hda-cs35l41-Improve-support-for-ASUS-ROG-Ally.patch
@@ -42,6 +38,7 @@ source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}-${_rc}.tar.gz
         0001-ROG-ALLY-bmi323-device.patch
         0002-usb-Add-a-mode-switch-for-the-controller-embedded-on.patch
         0004-hid-asus-Improve-function-signature.patch
+        0001-platform-x86-asus-wmi-disable-USB0-hub-on-ROG-Ally-b.patch
         # Steamdeck HID patches
         0001-HID.patch
 )
@@ -53,8 +50,9 @@ else
   _srcdir="linux-${_basekernel}-${_rc}"
 fi
 
-sha256sums=('f09555bd1617112ff20807fb67866732ad65045c74cf24075cce1d424cc475d1'
+sha256sums=('8c380723585a73a6213bfdef026d61bc6c44ab72cbbcbae0ead30d72c33ade1f'
             '300f14091cdfa03ba49ef97457cb3ae513cedd6fa4810e88984bca3b41bead5e'
+            '888a89ec67433ddfd71ba187a7356ca60270dbe51d6df7211e3930f13121ba8c'
             'e1d17690dd21e8d5482b63ca66bfe6b478d39e8e8b59eedd53adb0a55ebc308d'
             '6541760a7b0513ce52c7b2d67810135b1bd172849f52765e74a5ec0c7584dd56'
             'd673d034fbcd80426fd8d9c6af56537c5fe5b55fe49d74e313474d7fc285ecc1'
@@ -64,8 +62,9 @@ sha256sums=('f09555bd1617112ff20807fb67866732ad65045c74cf24075cce1d424cc475d1'
             '68a9b80e0b8d75880fbf3d8486bfe522cb19b4042554786b23bead9320165fa5'
             'cfcd5c177423df8b7b98b0500fe7ab0757f895ed945c33e205963f0069c7a3be'
             '5574a68b1c7733769835bb856a8c32e54398dfde59f264708672b87b73b3c6ea'
-            '55b1c6d6f0a76ab9b520473aa51881e4477150d176273dcd7dd238c553056d95'
-            '0583bf724b0d12202506c843784a4b1acfb1305dd2d9c1914a4fd8642484e80e'
+            'af4fd4c1a1177b0293db0b9c97d7dc18a6671edd522e871ebf8b80853e8f9032'
+            '64955f71d705b3e9bd0df7bde9c730450ec310863a280d8127f9ac64d63ff880'
+            '836e88044263f7bc474ca466b3d0d98c39e265db94925c300d0b138492946a13'
             '7c948773d758418d8a436067265d678c444827562c46b9fced2ff31ced108481')
 
 prepare() {
