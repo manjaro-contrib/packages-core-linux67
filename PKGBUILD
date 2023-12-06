@@ -11,7 +11,7 @@ _kernelname=-MANJARO
 pkgbase=linux${_basever}
 pkgname=("$pkgbase" "$pkgbase-headers")
 pkgver=6.7.0rc4
-pkgrel=4
+pkgrel=5
 arch=('x86_64')
 url="https://www.kernel.org/"
 license=('GPL2')
@@ -27,8 +27,8 @@ source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}-${_rc}.tar.gz
         # Realtek patch
         0999-patch_realtek.patch
         # ROG ALLY Patches
-        0001-HID-asus-fix-more-n-key-report-descriptors-if-n-k.patch
-        0002-HID-asus-make-asus_kbd_init-generic-remove-rog_nk.patch
+        0001-HID-asus-fix-more-n-key-report-descriptors-if-n-.patch
+        0002-HID-asus-make-asus_kbd_init-generic-remove-rog_n.patch
         0003-HID-asus-add-ROG-Ally-N-Key-ID-and-keycodes.patch
         0004-HID-asus-add-ROG-Ally-xpad-settings.patch
         0006-platform-x86-asus-wmi-disable-USB0-hub-on-ROG-Ally-b.patch
@@ -55,10 +55,10 @@ sha256sums=('1d14f5a9d3a58c37ed67f4d717aad0f1d2adcab1e20ef91a501c15b8b6b2af24'
             '888a89ec67433ddfd71ba187a7356ca60270dbe51d6df7211e3930f13121ba8c'
             'e1d17690dd21e8d5482b63ca66bfe6b478d39e8e8b59eedd53adb0a55ebc308d'
             '3aa9f1ca47bb078f3c9a52fe61897cf4fe989068cd7e66bfa6644fd605fa40d2'
-            '98d586021776b8ca9a6fba5f53d09b429585a0cfe3773d2d49acb8553fc70aad'
-            '997a1037ef59738502fbb072ac6c19d22e0df9049430858f9a938447a5163803'
-            '3f2da7f0a96c8f869607397335bae09436ade5bbee6aa3b5babab29e2b4411f4'
-            '8ba76e614d5264bac027f9ed9d88504b41d163646f3483a223b76f2644dd596a'
+            '0399c2e945e4a36da9a4501bf030b9b643c608a928c38141128922a573c3ff3a'
+            '1f7057c93ddf815dddedc64ca381f8c30d5ee91673085daa0983c55733aa91c9'
+            '812aac64e2f3246ab8aea909e4d352db2f6f42b24b72e8d080aafbd7d356273c'
+            'a8fcef4d1d64e36a66de98ccca7292c6deb0b4dafefd4710aca636a34d40d4d2'
             '836e88044263f7bc474ca466b3d0d98c39e265db94925c300d0b138492946a13'
             'd673d034fbcd80426fd8d9c6af56537c5fe5b55fe49d74e313474d7fc285ecc1'
             '79970a4729572cb25fd4644d66f38ecd5b3e1610a42ea4bbe436b501f3469fa2'
