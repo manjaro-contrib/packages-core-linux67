@@ -11,7 +11,7 @@ _kernelname=-MANJARO
 pkgbase=linux${_basever}
 pkgname=("$pkgbase" "$pkgbase-headers")
 pkgver=6.7.0rc4
-pkgrel=3
+pkgrel=4
 arch=('x86_64')
 url="https://www.kernel.org/"
 license=('GPL2')
@@ -41,9 +41,6 @@ source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}-${_rc}.tar.gz
         0001-ROG-ALLY-bmi323-device.patch
         # Steamdeck HID patches
         0001-HID.patch
-        # AMD patches in testing
-        0001-drm-amd-Put-dGPUs-into-D3cold-when-shutting-down-the.patch
-        0002-PCI-Only-runtime-resume-devices-during-kexec-or-with.patch
 )
 
 if [[ -z "$_rc" ]]; then
@@ -68,9 +65,7 @@ sha256sums=('1d14f5a9d3a58c37ed67f4d717aad0f1d2adcab1e20ef91a501c15b8b6b2af24'
             '430a7f971d78d0873708e0ad38fba602ceafefd4da8ebbf9d9c591bc4799acb5'
             'cfcd5c177423df8b7b98b0500fe7ab0757f895ed945c33e205963f0069c7a3be'
             '5574a68b1c7733769835bb856a8c32e54398dfde59f264708672b87b73b3c6ea'
-            '7c948773d758418d8a436067265d678c444827562c46b9fced2ff31ced108481'
-            '08619ace2908994b31ab970eefead1fd6558704ece9facb54f9e5f806842f594'
-            '7c9333469b5bcfbb142f03eba1ae6c4021817513e3db3c74108463fac29ab5e6')
+            '7c948773d758418d8a436067265d678c444827562c46b9fced2ff31ced108481')
 
 prepare() {
   cd "$_srcdir"
