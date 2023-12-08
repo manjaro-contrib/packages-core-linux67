@@ -1,6 +1,12 @@
-From	"Luke D. Jones" <luke@ljones.dev>
-Subject	[PATCH v2 1/1] platform/x86: asus-wmi: disable USB0 hub on ROG Ally before suspend
-Date	Mon, 27 Nov 2023 12:05:21 +1300
+From: "Luke D. Jones" <luke@ljones.dev>
+To: hdegoede@redhat.com
+Cc: ilpo.jarvinen@linux.intel.com, corentin.chary@gmail.com,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org, "Luke D. Jones" <luke@ljones.dev>
+Subject: [PATCH v2 1/1] platform/x86: asus-wmi: disable USB0 hub on ROG Ally before suspend
+Date: Mon, 27 Nov 2023 12:05:21 +1300	[thread overview]
+Message-ID: <20231126230521.125708-2-luke@ljones.dev> (raw)
+In-Reply-To: <20231126230521.125708-1-luke@ljones.dev>
 
 ASUS have worked around an issue in XInput where it doesn't support USB
 selective suspend, which causes suspend issues in Windows. They worked
