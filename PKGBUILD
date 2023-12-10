@@ -11,7 +11,7 @@ _kernelname=-MANJARO
 pkgbase=linux${_basever}
 pkgname=("$pkgbase" "$pkgbase-headers")
 pkgver=6.7.0rc4
-pkgrel=7
+pkgrel=8
 arch=('x86_64')
 url="https://www.kernel.org/"
 license=('GPL2')
@@ -27,10 +27,10 @@ source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}-${_rc}.tar.gz
         # Realtek patch
         0999-patch_realtek.patch
         # ROG ALLY Patches
-        v13-0001-HID-asus-fix-more-n-key-report-descriptors-if-n-.patch
-        v13-0002-HID-asus-make-asus_kbd_init-generic-remove-rog_n.patch
-        v13-0003-HID-asus-add-ROG-Ally-N-Key-ID-and-keycodes.patch
-        v13-0004-HID-asus-add-ROG-Ally-xpad-settings.patch
+        v14.1-0001-HID-asus-fix-more-n-key-report-descriptors-if-.patch
+        v14.1-0002-HID-asus-make-asus_kbd_init-generic-remove-rog.patch
+        v14.1-0003-HID-asus-add-ROG-Ally-N-Key-ID-and-keycodes.patch
+        v14.1-0004-HID-asus-add-ROG-Ally-xpad-settings.patch
         0006-platform-x86-asus-wmi-disable-USB0-hub-on-ROG-Ally-b.patch
         0007-mt7921e_Perform_FLR_to_recovery_the_device.patch
         # No overrides ROG ally <= 323 BIOS
@@ -55,10 +55,10 @@ sha256sums=('1d14f5a9d3a58c37ed67f4d717aad0f1d2adcab1e20ef91a501c15b8b6b2af24'
             '888a89ec67433ddfd71ba187a7356ca60270dbe51d6df7211e3930f13121ba8c'
             'e1d17690dd21e8d5482b63ca66bfe6b478d39e8e8b59eedd53adb0a55ebc308d'
             '3aa9f1ca47bb078f3c9a52fe61897cf4fe989068cd7e66bfa6644fd605fa40d2'
-            'd8c11847053182e514b7437274af818b5a876789d32287af7309b12d5c427b47'
-            '44e4ca1c20c2f250388136e617a99a7ca74954a94175bcb640e62c1d06249aab'
-            '831c03ed51931a79902fe7f1843ea78d96d48dcfaf028864155ab15c68265e70'
-            '49a9cc5f24444326d19d456d4a807a115975875e6f229483cdbd1740f2c74486'
+            '176adde8fc3069bd28393bf0c9d788f1b0f9a186678aec4dc17b0b081c57f97b'
+            '493fa177cf602f087e981e95fad3764e305f4c486d4c2ef78255388b913be9cf'
+            '50ea381758fb8a8566f38a509fe7cf0448c77eaec5103066cafc2ecf02db1e9f'
+            '970687b811034e722befde62bcf6d51c7442a217074ed0fb71460bb1803f4c64'
             '659e3289ef68aff6d9d0fae03d9b494668def1f6c8134d4ff7f1f312f5695512'
             'd673d034fbcd80426fd8d9c6af56537c5fe5b55fe49d74e313474d7fc285ecc1'
             '79970a4729572cb25fd4644d66f38ecd5b3e1610a42ea4bbe436b501f3469fa2'
