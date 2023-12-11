@@ -11,7 +11,7 @@ _kernelname=-MANJARO
 pkgbase=linux${_basever}
 pkgname=("$pkgbase" "$pkgbase-headers")
 pkgver=6.7.0rc5
-pkgrel=2
+pkgrel=3
 arch=('x86_64')
 url="https://www.kernel.org/"
 license=('GPL2')
@@ -27,11 +27,10 @@ source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}-${_rc}.tar.gz
         # Realtek patch
         0999-patch_realtek.patch
         # ROG ALLY Patches
-        v14.1-0001-HID-asus-fix-more-n-key-report-descriptors-if-.patch
-        v14.1-0002-HID-asus-make-asus_kbd_init-generic-remove-rog.patch
-        v14.1-0003-HID-asus-add-ROG-Ally-N-Key-ID-and-keycodes.patch
-        v14.1-0004-HID-asus-add-ROG-Ally-xpad-settings.patch
-        v14.1-fix-defaults1.patch
+        v14.3-0001-HID-asus-fix-more-n-key-report-descriptors-if-.patch
+        v14.3-0002-HID-asus-make-asus_kbd_init-generic-remove-rog.patch
+        v14.3-0003-HID-asus-add-ROG-Ally-N-Key-ID-and-keycodes.patch
+        v14.3-0004-HID-asus-add-ROG-Ally-xpad-settings.patch
         0007-mt7921e_Perform_FLR_to_recovery_the_device.patch
         # No overrides ROG ally <= 323 BIOS
         0001-ALSA-hda-cs35l41-Support-ASUS-2023-laptops-with-miss.patch
@@ -55,11 +54,10 @@ sha256sums=('f32ad1b8e6e0bd8eed11d223e840d15da0464bf3413145478da1f11e0ba76011'
             '888a89ec67433ddfd71ba187a7356ca60270dbe51d6df7211e3930f13121ba8c'
             'e1d17690dd21e8d5482b63ca66bfe6b478d39e8e8b59eedd53adb0a55ebc308d'
             '3aa9f1ca47bb078f3c9a52fe61897cf4fe989068cd7e66bfa6644fd605fa40d2'
-            '176adde8fc3069bd28393bf0c9d788f1b0f9a186678aec4dc17b0b081c57f97b'
-            '493fa177cf602f087e981e95fad3764e305f4c486d4c2ef78255388b913be9cf'
-            '50ea381758fb8a8566f38a509fe7cf0448c77eaec5103066cafc2ecf02db1e9f'
-            '970687b811034e722befde62bcf6d51c7442a217074ed0fb71460bb1803f4c64'
-            'c00b23162fdbf50de375d8e444b6d59e2e3630cfac55ec1d06114b9dad00e542'
+            'c12c23a6466953adbd1b614003bc61bdf04a078ecb432555b438ad1e7eb39a1c'
+            '15fc24048fc162d7209397929fc2df6663c223ee555538c5f5b8bc06aa007b85'
+            '07080acb53ed49c797d9642192ebe87c7bfe048644cd02c8d44b73592fc1f499'
+            '4824c5fd1331dfa53229e2f89c09966329d00257a314ef864ad2f94ddf8fafdf'
             'd673d034fbcd80426fd8d9c6af56537c5fe5b55fe49d74e313474d7fc285ecc1'
             '79970a4729572cb25fd4644d66f38ecd5b3e1610a42ea4bbe436b501f3469fa2'
             '430a7f971d78d0873708e0ad38fba602ceafefd4da8ebbf9d9c591bc4799acb5'
