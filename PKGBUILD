@@ -11,7 +11,7 @@ _kernelname=-MANJARO
 pkgbase=linux${_basever}
 pkgname=("$pkgbase" "$pkgbase-headers")
 pkgver=6.7.0rc5
-pkgrel=1
+pkgrel=2
 arch=('x86_64')
 url="https://www.kernel.org/"
 license=('GPL2')
@@ -31,6 +31,7 @@ source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}-${_rc}.tar.gz
         v14.1-0002-HID-asus-make-asus_kbd_init-generic-remove-rog.patch
         v14.1-0003-HID-asus-add-ROG-Ally-N-Key-ID-and-keycodes.patch
         v14.1-0004-HID-asus-add-ROG-Ally-xpad-settings.patch
+        v14.1-fix-defaults1.patch
         0007-mt7921e_Perform_FLR_to_recovery_the_device.patch
         # No overrides ROG ally <= 323 BIOS
         0001-ALSA-hda-cs35l41-Support-ASUS-2023-laptops-with-miss.patch
@@ -58,6 +59,7 @@ sha256sums=('f32ad1b8e6e0bd8eed11d223e840d15da0464bf3413145478da1f11e0ba76011'
             '493fa177cf602f087e981e95fad3764e305f4c486d4c2ef78255388b913be9cf'
             '50ea381758fb8a8566f38a509fe7cf0448c77eaec5103066cafc2ecf02db1e9f'
             '970687b811034e722befde62bcf6d51c7442a217074ed0fb71460bb1803f4c64'
+            'c00b23162fdbf50de375d8e444b6d59e2e3630cfac55ec1d06114b9dad00e542'
             'd673d034fbcd80426fd8d9c6af56537c5fe5b55fe49d74e313474d7fc285ecc1'
             '79970a4729572cb25fd4644d66f38ecd5b3e1610a42ea4bbe436b501f3469fa2'
             '430a7f971d78d0873708e0ad38fba602ceafefd4da8ebbf9d9c591bc4799acb5'
