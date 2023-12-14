@@ -11,7 +11,7 @@ _kernelname=-MANJARO
 pkgbase=linux${_basever}
 pkgname=("$pkgbase" "$pkgbase-headers")
 pkgver=6.7.0rc5
-pkgrel=4
+pkgrel=5
 arch=('x86_64')
 url="https://www.kernel.org/"
 license=('GPL2')
@@ -37,7 +37,9 @@ source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}-${_rc}.tar.gz
         0001-ALSA-hda-cs35l41-Improve-support-for-ASUS-ROG-Ally.patch
         # Additional ALLY patches
         ROG-ALLY-NCT6775-PLATFORM.patch
-        0001-ROG-ALLY-bmi323-device.patch
+        0001-iio-imu_Add_driver_for_BMI323_IMU.patch
+        0002-iio-imu-bmi323-Make-the-local-structures-static.patch
+        0003-iio-imu_Add_ROG_ALLY_bmi323-support.patch
         # Steamdeck HID patches
         0001-HID.patch
 )
@@ -50,7 +52,7 @@ else
 fi
 
 sha256sums=('f32ad1b8e6e0bd8eed11d223e840d15da0464bf3413145478da1f11e0ba76011'
-            '9e810070d56272cfdd815a90867a64646795fc7760868c4ee475b6d1e19689da'
+            '776828a2fc54d8aef6e95a695af7cb06c80bcb60b7d755f30a00184df2ed43e2'
             '888a89ec67433ddfd71ba187a7356ca60270dbe51d6df7211e3930f13121ba8c'
             'e1d17690dd21e8d5482b63ca66bfe6b478d39e8e8b59eedd53adb0a55ebc308d'
             '3aa9f1ca47bb078f3c9a52fe61897cf4fe989068cd7e66bfa6644fd605fa40d2'
@@ -62,7 +64,9 @@ sha256sums=('f32ad1b8e6e0bd8eed11d223e840d15da0464bf3413145478da1f11e0ba76011'
             '79970a4729572cb25fd4644d66f38ecd5b3e1610a42ea4bbe436b501f3469fa2'
             '430a7f971d78d0873708e0ad38fba602ceafefd4da8ebbf9d9c591bc4799acb5'
             'cfcd5c177423df8b7b98b0500fe7ab0757f895ed945c33e205963f0069c7a3be'
-            '5574a68b1c7733769835bb856a8c32e54398dfde59f264708672b87b73b3c6ea'
+            '708a9899f80db35fb0f06e0144c361eac9a9b2d154cf2fa388a0b4810847e24c'
+            '514fd03c17245ed0aaee63e8830c9b02b00efa0307f7e0989065edec6ae185f0'
+            'c8de7674a4c3d0d48a753bb52a5e6745dc5af68a71dc678c838386b5157f3230'
             '7c948773d758418d8a436067265d678c444827562c46b9fced2ff31ced108481')
 
 prepare() {
