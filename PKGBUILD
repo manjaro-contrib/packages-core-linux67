@@ -11,7 +11,7 @@ _kernelname=-MANJARO
 pkgbase=linux${_basever}
 pkgname=("$pkgbase" "$pkgbase-headers")
 pkgver=6.7.0rc5
-pkgrel=5
+pkgrel=6
 arch=('x86_64')
 url="https://www.kernel.org/"
 license=('GPL2')
@@ -27,10 +27,10 @@ source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}-${_rc}.tar.gz
         # Realtek patch
         0999-patch_realtek.patch
         # ROG ALLY Patches
-        v14.3-0001-HID-asus-fix-more-n-key-report-descriptors-if-.patch
-        v14.3-0002-HID-asus-make-asus_kbd_init-generic-remove-rog.patch
-        v14.3-0003-HID-asus-add-ROG-Ally-N-Key-ID-and-keycodes.patch
-        v14.3-0004-HID-asus-add-ROG-Ally-xpad-settings.patch
+        v14.4-0001-HID-asus-fix-more-n-key-report-descriptors-if-.patch
+        v14.4-0002-HID-asus-make-asus_kbd_init-generic-remove-rog.patch
+        v14.4-0003-HID-asus-add-ROG-Ally-N-Key-ID-and-keycodes.patch
+        v14.4-0004-HID-asus-add-ROG-Ally-xpad-settings.patch
         0007-mt7921e_Perform_FLR_to_recovery_the_device.patch
         # No overrides ROG ally <= 323 BIOS
         0001-ALSA-hda-cs35l41-Support-ASUS-2023-laptops-with-miss.patch
@@ -56,10 +56,10 @@ sha256sums=('f32ad1b8e6e0bd8eed11d223e840d15da0464bf3413145478da1f11e0ba76011'
             '888a89ec67433ddfd71ba187a7356ca60270dbe51d6df7211e3930f13121ba8c'
             'e1d17690dd21e8d5482b63ca66bfe6b478d39e8e8b59eedd53adb0a55ebc308d'
             '3aa9f1ca47bb078f3c9a52fe61897cf4fe989068cd7e66bfa6644fd605fa40d2'
-            'c12c23a6466953adbd1b614003bc61bdf04a078ecb432555b438ad1e7eb39a1c'
-            '15fc24048fc162d7209397929fc2df6663c223ee555538c5f5b8bc06aa007b85'
-            '07080acb53ed49c797d9642192ebe87c7bfe048644cd02c8d44b73592fc1f499'
-            '4824c5fd1331dfa53229e2f89c09966329d00257a314ef864ad2f94ddf8fafdf'
+            'd6f7110fa90507fb9cdcd5716bcbbb7b91cf242340cee7b7c710bb263529558f'
+            'ff399ebbe5b7ea6c4eb8dc265cde68f35f8f6cf16b945a67793200e434908dcc'
+            '65494a6620a7997388d9751c3b0b4a46b4530edfb75f633464f3aee839b33239'
+            'd4efb9673784ea940a8499d9a86b012c7a452acc440d55a7027af525a328a4e1'
             'd673d034fbcd80426fd8d9c6af56537c5fe5b55fe49d74e313474d7fc285ecc1'
             '79970a4729572cb25fd4644d66f38ecd5b3e1610a42ea4bbe436b501f3469fa2'
             '430a7f971d78d0873708e0ad38fba602ceafefd4da8ebbf9d9c591bc4799acb5'
