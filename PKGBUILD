@@ -11,7 +11,7 @@ _kernelname=-MANJARO
 pkgbase=linux${_basever}
 pkgname=("$pkgbase" "$pkgbase-headers")
 pkgver=6.7.0rc6
-pkgrel=1
+pkgrel=2
 arch=('x86_64')
 url="https://www.kernel.org/"
 license=('GPL2')
@@ -40,6 +40,9 @@ source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}-${_rc}.tar.gz
         0001-iio-imu_Add_driver_for_BMI323_IMU.patch
         0002-iio-imu-bmi323-Make-the-local-structures-static.patch
         0003-iio-imu_Add_ROG_ALLY_bmi323-support.patch
+        0004-iio-imu-Cleanup-Infrastructure.patch
+        0005-iio-imu-bmi323-Use_cleanup_handling_for_iio.patch
+        0006-iio-imu-Read_ROG_ALLY_mount_matrix_from_acpi.patch
         # Steamdeck HID patches
         0001-HID.patch
 )
@@ -66,7 +69,10 @@ sha256sums=('864073e5042f9f7f39c5326833474f5567c202073e758ef4db030588e97cd702'
             'cfcd5c177423df8b7b98b0500fe7ab0757f895ed945c33e205963f0069c7a3be'
             '708a9899f80db35fb0f06e0144c361eac9a9b2d154cf2fa388a0b4810847e24c'
             '514fd03c17245ed0aaee63e8830c9b02b00efa0307f7e0989065edec6ae185f0'
-            'c8de7674a4c3d0d48a753bb52a5e6745dc5af68a71dc678c838386b5157f3230'
+            'fccdf24b25620dd8271bb3b52ddc53f8882dec26518258dc47e1469fed33e516'
+            '25f954cf88a310a4dff8804296c258f2f1f3bee04a60a624fb90542692f720fe'
+            '6413f030847baa4002c86c3d221e12e03ba7dfd8eb4489e0b9bd4ee545680a3c'
+            '198a2cd66db174398ff299a9b0d0ceaa1c4c04fbe0a4cc7c878c65554d99b5f5'
             '7c948773d758418d8a436067265d678c444827562c46b9fced2ff31ced108481')
 
 prepare() {
