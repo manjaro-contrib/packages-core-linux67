@@ -27,10 +27,10 @@ source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}-${_rc}.tar.gz
         # Realtek patch
         0999-patch_realtek.patch
         # ROG ALLY Patches
-        v14.6-0001-HID-asus-fix-more-n-key-report-descriptors-if-.patch
-        v14.6-0002-HID-asus-make-asus_kbd_init-generic-remove-rog.patch
-        v14.6-0003-HID-asus-add-ROG-Ally-N-Key-ID-and-keycodes.patch
-        v14.6-0004-HID-asus-add-ROG-Ally-xpad-settings.patch
+        v14.7-0001-HID-asus-fix-more-n-key-report-descriptors-if-.patch
+        v14.7-0002-HID-asus-make-asus_kbd_init-generic-remove-rog.patch
+        v14.7-0003-HID-asus-add-ROG-Ally-N-Key-ID-and-keycodes.patch
+        v14.7-0004-HID-asus-add-ROG-Ally-xpad-settings.patch
         0007-mt7921e_Perform_FLR_to_recovery_the_device.patch
         # No overrides ROG ally <= 323 BIOS
         0001-ALSA-hda-cs35l41-Support-ASUS-2023-laptops-with-miss.patch
@@ -57,10 +57,10 @@ sha256sums=('864073e5042f9f7f39c5326833474f5567c202073e758ef4db030588e97cd702'
             '888a89ec67433ddfd71ba187a7356ca60270dbe51d6df7211e3930f13121ba8c'
             'e1d17690dd21e8d5482b63ca66bfe6b478d39e8e8b59eedd53adb0a55ebc308d'
             '3aa9f1ca47bb078f3c9a52fe61897cf4fe989068cd7e66bfa6644fd605fa40d2'
-            'e7c14393ba5416e4417586a4b0d75b6f86f8ec5e81f419833775b9012f69c574'
-            'c43d58fd56643fcfa3b613f6746ad6fdd375a5d2eb7bd4d9fcb625547f4cf0d1'
-            '177e0bb6c0ca89c857f906cb84a98cab02ca504d571c57d934f2eb0b125ff03b'
-            '05a68378736e24eb5794cbd4c53ff18d0472df3eaa92a87f83e899b6d17e168e'
+            '8c55bb3cea9d833ce5545b65f0c74c8c5f98359ab69b5c83cb8000c409bf911f'
+            '83ea013b3b823aef7ae6f890760ba534b8eba2851fd85ddd9ef23ebce2d41fec'
+            '44071403fe29edc6cbf327883fcb3e3b8e826bcbb668c28b1dffe15013d55ad2'
+            '9f195002f0286a8d0581abd62c2ed16714892fd44fc251aa2adc5652a67fea59'
             'd673d034fbcd80426fd8d9c6af56537c5fe5b55fe49d74e313474d7fc285ecc1'
             '79970a4729572cb25fd4644d66f38ecd5b3e1610a42ea4bbe436b501f3469fa2'
             '430a7f971d78d0873708e0ad38fba602ceafefd4da8ebbf9d9c591bc4799acb5'
