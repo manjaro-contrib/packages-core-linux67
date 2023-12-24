@@ -32,9 +32,6 @@ source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}-${_rc}.tar.gz
         v14.7-0003-HID-asus-add-ROG-Ally-N-Key-ID-and-keycodes.patch
         v14.7-0004-HID-asus-add-ROG-Ally-xpad-settings.patch
         0007-mt7921e_Perform_FLR_to_recovery_the_device.patch
-        # No overrides ROG ally <= 323 BIOS
-        0001-ALSA-hda-cs35l41-Support-ASUS-2023-laptops-with-miss.patch
-        0001-ALSA-hda-cs35l41-Improve-support-for-ASUS-ROG-Ally.patch
         # Additional ALLY patches
         ROG-ALLY-NCT6775-PLATFORM.patch
         0001-iio-imu_Add_driver_for_BMI323_IMU.patch
@@ -63,8 +60,6 @@ sha256sums=('d0c92280db03d6f776d6f67faf035eba904bc5f2a04a807dfab77d1ebce39b02'
             '3c8b877dfaf85acf45b54c85a44fa269aa1512ea3781fe551cf6d4e2d69c992d'
             '73aa4be8c1abcf1b24c9a5c5072e68da3da82df807f3ff49660a100d7634da1d'
             'd673d034fbcd80426fd8d9c6af56537c5fe5b55fe49d74e313474d7fc285ecc1'
-            '79970a4729572cb25fd4644d66f38ecd5b3e1610a42ea4bbe436b501f3469fa2'
-            '430a7f971d78d0873708e0ad38fba602ceafefd4da8ebbf9d9c591bc4799acb5'
             'cfcd5c177423df8b7b98b0500fe7ab0757f895ed945c33e205963f0069c7a3be'
             '708a9899f80db35fb0f06e0144c361eac9a9b2d154cf2fa388a0b4810847e24c'
             '514fd03c17245ed0aaee63e8830c9b02b00efa0307f7e0989065edec6ae185f0'
