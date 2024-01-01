@@ -5,13 +5,13 @@
 # Thomas Baechler <thomas@archlinux.org>
 
 _basekernel=6.7
-_rc=rc7
+_rc=rc8
 _basever=${_basekernel//.}
 _kernelname=-MANJARO
 pkgbase=linux${_basever}
 pkgname=("$pkgbase" "$pkgbase-headers")
-pkgver=6.7.0rc7
-pkgrel=2
+pkgver=6.7.0rc8
+pkgrel=1
 arch=('x86_64')
 url="https://www.kernel.org/"
 license=('GPL2')
@@ -50,7 +50,7 @@ else
   _srcdir="linux-${_basekernel}-${_rc}"
 fi
 
-sha256sums=('d0c92280db03d6f776d6f67faf035eba904bc5f2a04a807dfab77d1ebce39b02'
+sha256sums=('4306cbb1b33b2fd67a86d9a3e4faba9a95413398c3d9cf57991ee97800a0640a'
             'd044575f8d0f53a39d434a229ff9de39c18c5f89b3102a2cfa74ec401061f84f'
             '888a89ec67433ddfd71ba187a7356ca60270dbe51d6df7211e3930f13121ba8c'
             'e1d17690dd21e8d5482b63ca66bfe6b478d39e8e8b59eedd53adb0a55ebc308d'
