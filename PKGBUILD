@@ -70,7 +70,7 @@ prepare() {
   cd "$_srcdir"
 
   # add upstream patch
-  if [[ -z "$_rc" ]]; then
+  if [[ -z "$_rc" ]] && [[ -e "../patch-${pkgver}" ]]; then
     msg "add upstream patch"
     patch -p1 -i "../patch-${pkgver}"
   fi
