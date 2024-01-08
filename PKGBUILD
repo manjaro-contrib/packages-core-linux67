@@ -5,19 +5,18 @@
 # Thomas Baechler <thomas@archlinux.org>
 
 _basekernel=6.7
-_rc=rc8
 _basever=${_basekernel//.}
 _kernelname=-MANJARO
 pkgbase=linux${_basever}
 pkgname=("$pkgbase" "$pkgbase-headers")
-pkgver=6.7.0rc8
-pkgrel=1
+pkgver=6.7.0
+pkgrel=0
 arch=('x86_64')
 url="https://www.kernel.org/"
 license=('GPL2')
 makedepends=(bc docbook-xsl libelf pahole python-sphinx git inetutils kmod xmlto cpio perl tar xz)
 options=('!strip')
-source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}-${_rc}.tar.gz
+source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}.tar.gz
         #https://www.kernel.org/pub/linux/kernel/v6.x/patch-${pkgver}.xz
         config
         # Upstream Patches
@@ -44,13 +43,12 @@ source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}-${_rc}.tar.gz
 )
 
 if [[ -z "$_rc" ]]; then
-  source+=("https://www.kernel.org/pub/linux/kernel/v6.x/patch-${pkgver}.xz")
   _srcdir="linux-${_basekernel}"
 else
   _srcdir="linux-${_basekernel}-${_rc}"
 fi
 
-sha256sums=('4306cbb1b33b2fd67a86d9a3e4faba9a95413398c3d9cf57991ee97800a0640a'
+sha256sums=('c067d5b885194bd77cd3d2bc41bc2fa766bae37a70e90f031cb9ea4da5c84100'
             'd044575f8d0f53a39d434a229ff9de39c18c5f89b3102a2cfa74ec401061f84f'
             '888a89ec67433ddfd71ba187a7356ca60270dbe51d6df7211e3930f13121ba8c'
             'e1d17690dd21e8d5482b63ca66bfe6b478d39e8e8b59eedd53adb0a55ebc308d'
