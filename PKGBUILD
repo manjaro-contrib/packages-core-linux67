@@ -10,7 +10,7 @@ _kernelname=-MANJARO
 pkgbase=linux${_basever}
 pkgname=("$pkgbase" "$pkgbase-headers")
 pkgver=6.7.0
-pkgrel=0
+pkgrel=1
 arch=('x86_64')
 url="https://www.kernel.org/"
 license=('GPL2')
@@ -23,6 +23,7 @@ source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}.tar.gz
         # ARCH Patches
         0101-ZEN_Add_sysctl_and_CONFIG_to_disallow_unprivileged_CLONE_NEWUSER.patch
         0102-drivers-firmware-skip-simpledrm-if-nvidia-drm.modese.patch
+        https://github.com/archlinux/linux/commit/7c13cc521f78fd261de3001dac48fd572baae671.patch
         # Realtek patch
         0999-patch_realtek.patch
         # ROG ALLY Patches
@@ -49,9 +50,10 @@ else
 fi
 
 sha256sums=('c067d5b885194bd77cd3d2bc41bc2fa766bae37a70e90f031cb9ea4da5c84100'
-            'd044575f8d0f53a39d434a229ff9de39c18c5f89b3102a2cfa74ec401061f84f'
+            '357510f89c3c06b005f7c96e1029aa70f136b706735ddc95139d23d77af02d8f'
             '888a89ec67433ddfd71ba187a7356ca60270dbe51d6df7211e3930f13121ba8c'
             'e1d17690dd21e8d5482b63ca66bfe6b478d39e8e8b59eedd53adb0a55ebc308d'
+            'edf40a8454442b6afc6484942cd90535cd3e01ddc2dfe20d56f377f5bc736819'
             '3aa9f1ca47bb078f3c9a52fe61897cf4fe989068cd7e66bfa6644fd605fa40d2'
             'b099ae83a3b561b8bff8b32b44b6f4835b99eb150c2314177aa0bc8ca96e2ead'
             '10b60663195a65ec3b0f50b49e4c0af952369ee5afe95e11a69ffccefc020eb2'
