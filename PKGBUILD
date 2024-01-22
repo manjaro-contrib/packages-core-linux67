@@ -9,15 +9,15 @@ _basever=${_basekernel//.}
 _kernelname=-MANJARO
 pkgbase=linux${_basever}
 pkgname=("$pkgbase" "$pkgbase-headers")
-pkgver=6.7.0
-pkgrel=2
+pkgver=6.7.1
+pkgrel=1
 arch=('x86_64')
 url="https://www.kernel.org/"
 license=('GPL2')
 makedepends=(bc docbook-xsl libelf pahole python-sphinx git inetutils kmod xmlto cpio perl tar xz)
 options=('!strip')
 source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}.tar.gz
-        #https://www.kernel.org/pub/linux/kernel/v6.x/patch-${pkgver}.xz
+        https://www.kernel.org/pub/linux/kernel/v6.x/patch-${pkgver}.xz
         config
         # Upstream Patches
         # ARCH Patches
@@ -51,7 +51,8 @@ else
 fi
 
 sha256sums=('c067d5b885194bd77cd3d2bc41bc2fa766bae37a70e90f031cb9ea4da5c84100'
-            '357510f89c3c06b005f7c96e1029aa70f136b706735ddc95139d23d77af02d8f'
+            '2e1fe49f8fe06bbd2867fcf65073a7c0ee14087d75b512949e9953b1ce85f0f5'
+            '51ae1ead2e444fa6b37d07f15c00bfa51acef8b6d817e6ae524d2dedefdbdb7c'
             '888a89ec67433ddfd71ba187a7356ca60270dbe51d6df7211e3930f13121ba8c'
             'e1d17690dd21e8d5482b63ca66bfe6b478d39e8e8b59eedd53adb0a55ebc308d'
             'edf40a8454442b6afc6484942cd90535cd3e01ddc2dfe20d56f377f5bc736819'
