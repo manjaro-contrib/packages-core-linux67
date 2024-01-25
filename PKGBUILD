@@ -161,7 +161,7 @@ package_linux67-headers() {
 
   # add real version for building modules and running depmod from hook
   echo "${_kernver}" |
-    install -Dm644 /dev/stdin "${_builddir}"/version"
+    install -Dm644 /dev/stdin "${_builddir}"/version
 
   install -Dt "${_builddir}" -m644 Makefile .config Module.symvers
   install -Dt "${_builddir}/kernel" -m644 kernel/Makefile
