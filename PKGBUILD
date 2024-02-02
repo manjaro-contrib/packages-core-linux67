@@ -23,7 +23,6 @@ source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}.tar.gz
         # ARCH Patches
         0101-ZEN_Add_sysctl_and_CONFIG_to_disallow_unprivileged_CLONE_NEWUSER.patch
         0102-drivers-firmware-skip-simpledrm-if-nvidia-drm.modese.patch
-        https://github.com/archlinux/linux/commit/7c13cc521f78fd261de3001dac48fd572baae671.patch
         https://github.com/archlinux/linux/commit/3a88b77d3cb9f9cd8a8aee052ab479b73aeb2e80.patch
         # Realtek patch
         0999-patch_realtek.patch
@@ -55,7 +54,6 @@ sha256sums=('c067d5b885194bd77cd3d2bc41bc2fa766bae37a70e90f031cb9ea4da5c84100'
             '51ae1ead2e444fa6b37d07f15c00bfa51acef8b6d817e6ae524d2dedefdbdb7c'
             '888a89ec67433ddfd71ba187a7356ca60270dbe51d6df7211e3930f13121ba8c'
             'e1d17690dd21e8d5482b63ca66bfe6b478d39e8e8b59eedd53adb0a55ebc308d'
-            'edf40a8454442b6afc6484942cd90535cd3e01ddc2dfe20d56f377f5bc736819'
             '6400a06e6eb3a24b650bc3b1bba9626622f132697987f718e7ed6a5b8c0317bc'
             'a99b684fe5bc7fdacc6f5b1f2b6593672fc5d1e676c4de03ec29723747fc574b'
             'b099ae83a3b561b8bff8b32b44b6f4835b99eb150c2314177aa0bc8ca96e2ead'
