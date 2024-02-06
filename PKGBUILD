@@ -51,7 +51,7 @@ fi
 
 sha256sums=('c067d5b885194bd77cd3d2bc41bc2fa766bae37a70e90f031cb9ea4da5c84100'
             '73f653c38fcbdc5bb3e3d30facb0a1fc8659f41d2fe23b263fcc52de03246d83'
-            '51ae1ead2e444fa6b37d07f15c00bfa51acef8b6d817e6ae524d2dedefdbdb7c'
+            'eeb712fac1dde5fb2f295fbdea1369c7ee3330aa8dc8c2cd7492ec951bda9cc8'
             '888a89ec67433ddfd71ba187a7356ca60270dbe51d6df7211e3930f13121ba8c'
             'e1d17690dd21e8d5482b63ca66bfe6b478d39e8e8b59eedd53adb0a55ebc308d'
             '6400a06e6eb3a24b650bc3b1bba9626622f132697987f718e7ed6a5b8c0317bc'
