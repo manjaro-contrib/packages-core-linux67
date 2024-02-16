@@ -10,7 +10,7 @@ _kernelname=-MANJARO
 pkgbase=linux${_basever}
 pkgname=("$pkgbase" "$pkgbase-headers")
 pkgver=6.7.4
-pkgrel=2
+pkgrel=3
 arch=('x86_64')
 url="https://www.kernel.org/"
 license=('GPL2')
@@ -41,6 +41,8 @@ source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}.tar.gz
         0005-iio-imu-ASUS-ROG-ALLY-force-INT1-IRQ.patch
         # Steamdeck HID patches
         0001-HID.patch
+        # OrangePi Neo patches
+        0001-OrangePi-Neo-panel-orientation-quirk.patch
 )
 
 if [[ -z "$_rc" ]]; then
@@ -67,7 +69,8 @@ sha256sums=('c067d5b885194bd77cd3d2bc41bc2fa766bae37a70e90f031cb9ea4da5c84100'
             'fccdf24b25620dd8271bb3b52ddc53f8882dec26518258dc47e1469fed33e516'
             'c3b901db58288b5cc5d8a947ac8ffec339870b00aba493d68a39f65c4ff3d869'
             '5792a59a0c726a205ae1c1728700ea3e6385231cadc2cfdd2db08295b100638c'
-            '7c948773d758418d8a436067265d678c444827562c46b9fced2ff31ced108481')
+            '7c948773d758418d8a436067265d678c444827562c46b9fced2ff31ced108481'
+            'aa2ff6edca0177b864868fdc2752d3a0eaaf5b801bd17e5c59dfd78999226d83')
 
 prepare() {
   cd "$_srcdir"
