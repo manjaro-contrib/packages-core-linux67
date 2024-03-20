@@ -1,0 +1,184 @@
+From 6b7ebedae08368544c8a81b10ab50fe7593a9776 Mon Sep 17 00:00:00 2001
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
+Date: Tue, 19 Mar 2024 14:52:33 -0700
+Subject: [PATCH] oxp-sensors: hwmon: Add missing AYANEO devices
+
+Adds AYANEO devices: 2S, AIR 1S, AIR Plus (AMD), GEEK 1S, KUN.
+---
+ drivers/hwmon/oxp-sensors.c | 69 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 69 insertions(+)
+
+diff --git a/drivers/hwmon/oxp-sensors.c b/drivers/hwmon/oxp-sensors.c
+index b7885d38835f..1bb8eb90c0a8 100644
+--- a/drivers/hwmon/oxp-sensors.c
++++ b/drivers/hwmon/oxp-sensors.c
+@@ -42,10 +42,15 @@ static bool unlock_global_acpi_lock(void)
+ enum oxp_board {
+ 	aok_zoe_a1 = 1,
+ 	aya_neo_2,
++	aya_neo_2s,
+ 	aya_neo_air,
++	aya_neo_air_1s,
++	aya_neo_air_plus_amd,
+ 	aya_neo_air_plus_mendo,
+ 	aya_neo_air_pro,
+ 	aya_neo_geek,
++	aya_neo_geek_1s,
++	aya_neo_kun,
+ 	orange_pi_neo_01,
+ 	oxp_2,
+ 	oxp_fly,
+@@ -105,6 +110,13 @@ static const struct dmi_system_id dmi_table[] = {
+ 		},
+ 		.driver_data = (void *)aya_neo_2,
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "AYANEO"),
++			DMI_EXACT_MATCH(DMI_BOARD_NAME, "AYANEO 2S"),
++		},
++		.driver_data = (void *)aya_neo_2s,
++	},
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_BOARD_VENDOR, "AYANEO"),
+@@ -112,6 +124,20 @@ static const struct dmi_system_id dmi_table[] = {
+ 		},
+ 		.driver_data = (void *)aya_neo_air,
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "AYANEO"),
++			DMI_EXACT_MATCH(DMI_BOARD_NAME, "AIR 1S"),
++		},
++		.driver_data = (void *)aya_neo_air_1s,
++	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "AYANEO"),
++			DMI_EXACT_MATCH(DMI_BOARD_NAME, "AB05-AMD"),
++		},
++		.driver_data = (void *)aya_neo_air_plus_amd,
++	},
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_BOARD_VENDOR, "AYANEO"),
+@@ -133,6 +159,20 @@ static const struct dmi_system_id dmi_table[] = {
+ 		},
+ 		.driver_data = (void *)aya_neo_geek,
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "AYANEO"),
++			DMI_EXACT_MATCH(DMI_BOARD_NAME, "GEEK 1S"),
++		},
++		.driver_data = (void *)aya_neo_geek_1s,
++	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "AYANEO"),
++			DMI_EXACT_MATCH(DMI_BOARD_NAME, "KUN"),
++		},
++		.driver_data = (void *)aya_neo_kun,
++	},
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_BOARD_VENDOR, "OrangePi"),
+@@ -364,10 +404,14 @@ static int oxp_pwm_enable(void)
+ 	case orange_pi_neo_01:
+ 		return write_to_ec(ORANGEPI_SENSOR_PWM_ENABLE_REG, ORANGEPI_SENSOR_MANUAL);
+ 	case aya_neo_2:
++	case aya_neo_2s:
+ 	case aya_neo_air:
++	case aya_neo_air_plus_amd:
+ 	case aya_neo_air_plus_mendo:
+ 	case aya_neo_air_pro:
+ 	case aya_neo_geek:
++	case aya_neo_geek_1s:
++	case aya_neo_kun:
+ 	case oxp_mini_amd:
+ 	case oxp_mini_amd_a07:
+ 	case aok_zoe_a1:
+@@ -387,10 +431,15 @@ static int oxp_pwm_disable(void)
+ 	case orange_pi_neo_01:
+ 		return write_to_ec(ORANGEPI_SENSOR_PWM_ENABLE_REG, ORANGEPI_SENSOR_AUTO);
+ 	case aya_neo_2:
++	case aya_neo_2s:
+ 	case aya_neo_air:
++	case aya_neo_air_1s:
++	case aya_neo_air_plus_amd:
+ 	case aya_neo_air_plus_mendo:
+ 	case aya_neo_air_pro:
+ 	case aya_neo_geek:
++	case aya_neo_geek_1s:
++	case aya_neo_kun:
+ 	case oxp_mini_amd:
+ 	case oxp_mini_amd_a07:
+ 	case aok_zoe_a1:
+@@ -430,10 +479,15 @@ static int oxp_platform_read(struct device *dev, enum hwmon_sensor_types type,
+ 			case orange_pi_neo_01:
+ 				return read_from_ec(ORANGEPI_SENSOR_FAN_REG, 2, val);
+ 			case aya_neo_2:
++			case aya_neo_2s:
+ 			case aya_neo_air:
++			case aya_neo_air_1s:
++			case aya_neo_air_plus_amd:
+ 			case aya_neo_air_plus_mendo:
+ 			case aya_neo_air_pro:
+ 			case aya_neo_geek:
++			case aya_neo_geek_1s:
++			case aya_neo_kun:
+ 			case oxp_mini_amd:
+ 			case oxp_mini_amd_a07:
+ 			case aok_zoe_a1:
+@@ -459,10 +513,15 @@ static int oxp_platform_read(struct device *dev, enum hwmon_sensor_types type,
+ 					return ret;
+ 				break;
+ 			case aya_neo_2:
++			case aya_neo_2s:
+ 			case aya_neo_air:
++			case aya_neo_air_1s:
++			case aya_neo_air_plus_amd:
+ 			case aya_neo_air_plus_mendo:
+ 			case aya_neo_air_pro:
+ 			case aya_neo_geek:
++			case aya_neo_geek_1s:
++			case aya_neo_kun:
+ 			case oxp_mini_amd:
+ 			case oxp_mini_amd_a07:
+ 				ret = read_from_ec(OXP_SENSOR_PWM_REG, 1, val);
+@@ -489,10 +548,15 @@ static int oxp_platform_read(struct device *dev, enum hwmon_sensor_types type,
+ 				return ret;
+ 			case aok_zoe_a1:
+ 			case aya_neo_2:
++			case aya_neo_2s:
+ 			case aya_neo_air:
++			case aya_neo_air_1s:
++			case aya_neo_air_plus_amd:
+ 			case aya_neo_air_plus_mendo:
+ 			case aya_neo_air_pro:
+ 			case aya_neo_geek:
++			case aya_neo_geek_1s:
++			case aya_neo_kun:
+ 			case oxp_mini_amd:
+ 			case oxp_mini_amd_a07:
+ 			case oxp_2:
+@@ -532,10 +596,15 @@ static int oxp_platform_write(struct device *dev, enum hwmon_sensor_types type,
+ 			case orange_pi_neo_01:
+ 				return write_to_ec(ORANGEPI_SENSOR_PWM_REG, val);
+ 			case aya_neo_2:
++			case aya_neo_2s:
+ 			case aya_neo_air:
++			case aya_neo_air_1s:
++			case aya_neo_air_plus_amd:
+ 			case aya_neo_air_plus_mendo:
+ 			case aya_neo_air_pro:
+ 			case aya_neo_geek:
++			case aya_neo_geek_1s:
++			case aya_neo_kun:
+ 			case oxp_mini_amd:
+ 			case oxp_mini_amd_a07:
+ 				val = (val * 100) / 255;
+-- 
+2.44.0
+
