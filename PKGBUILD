@@ -46,6 +46,7 @@ source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}.tar.gz
         # Fan support patches
         0001-oxp-sensors-hwmon-Add-OrangePi-NEO.patch
         0001-oxp-sensors-hwmon-Add-OneXPlayer-2-OneXFly.patch
+        https://github.com/torvalds/linux/commit/692cf83.patch
         0001-oxp-sensors-hwmon-Add-missing-AYANEO-devices.patch
 )
 
@@ -77,6 +78,7 @@ sha256sums=('c067d5b885194bd77cd3d2bc41bc2fa766bae37a70e90f031cb9ea4da5c84100'
             'aa2ff6edca0177b864868fdc2752d3a0eaaf5b801bd17e5c59dfd78999226d83'
             '98c672bb5fa2072b01cd76a9ebcef921f401b1287226764e135fc2895f67f55a'
             '6bd7b355fbffdfd007c3ec6be6038118aa336bf270b722f08e598cb961eaa22f'
+            '7aad8252ef1f98447b60304c4ddc1914f41c957847e07b0678760fbe034e7f19'
             '98ea12a26355ca60b921ba043dacd3dd063321addb6f1fca483df258c3d232f6')
 
 prepare() {
