@@ -1,4 +1,4 @@
-From 9f94374e7d3978945608d51bdefee98a2cd00d5c Mon Sep 17 00:00:00 2001
+From ef523866b580b2a4641da44ca0012e0d7829d03d Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Fri, 22 Mar 2024 16:31:54 -0700
 Subject: [PATCH 4/4] oxp-sensors: hwmon: Add GPD Devices
@@ -11,7 +11,7 @@ enable as setting pwm1 to manual at 70% as a common sense default.
  1 file changed, 82 insertions(+)
 
 diff --git a/drivers/hwmon/oxp-sensors.c b/drivers/hwmon/oxp-sensors.c
-index ee1bba4b2776..69b6f68a5509 100644
+index ee1bba4b2776..32c72b9f5d0e 100644
 --- a/drivers/hwmon/oxp-sensors.c
 +++ b/drivers/hwmon/oxp-sensors.c
 @@ -50,6 +50,10 @@ enum oxp_board {
@@ -125,7 +125,7 @@ index ee1bba4b2776..69b6f68a5509 100644
 +			case gpd_win_4:
 +			case gpd_win_max_2:
 +			case gpd_win_mini:
-+				ret = read_from_ec(ORANGEPI_SENSOR_PWM_REG, 1, val);
++				ret = read_from_ec(GPD_SENSOR_PWM_REG, 1, val);
 +				if (ret)
 +					return ret;
 +				if (*val != PWM_MODE_AUTO)
@@ -134,20 +134,20 @@ index ee1bba4b2776..69b6f68a5509 100644
  			case orange_pi_neo:
  				ret = read_from_ec(ORANGEPI_SENSOR_PWM_REG, 1, val);
  				if (ret)
-@@ -527,6 +596,13 @@ static int oxp_platform_read(struct device *dev, enum hwmon_sensor_types type,
+@@ -525,6 +594,13 @@ static int oxp_platform_read(struct device *dev, enum hwmon_sensor_types type,
+ 			return 0;
+ 		case hwmon_pwm_enable:
  			switch (board) {
- 			case orange_pi_neo:
- 				return read_from_ec(ORANGEPI_SENSOR_PWM_ENABLE_REG, 1, val);
 +			case gpd_win_3:
 +			case gpd_win_4:
 +			case gpd_win_max_2:
 +			case gpd_win_mini:
-+				ret = read_from_ec(ORANGEPI_SENSOR_PWM_REG, 1, val);
++				ret = read_from_ec(GPD_SENSOR_PWM_REG, 1, val);
 +				*val = (*val != PWM_MODE_AUTO);
 +				return ret;
+ 			case orange_pi_neo:
+ 				return read_from_ec(ORANGEPI_SENSOR_PWM_ENABLE_REG, 1, val);
  			case aok_zoe_a1:
- 			case aya_neo_2:
- 			case aya_neo_2s:
 @@ -573,6 +649,12 @@ static int oxp_platform_write(struct device *dev, enum hwmon_sensor_types type,
  			if (val < 0 || val > 255)
  				return -EINVAL;
@@ -157,7 +157,7 @@ index ee1bba4b2776..69b6f68a5509 100644
 +			case gpd_win_max_2:
 +			case gpd_win_mini:
 +				val = (val * 243) / 255 + 1;
-+				return write_to_ec(ORANGEPI_SENSOR_PWM_REG, val);
++				return write_to_ec(GPD_SENSOR_PWM_REG, val);
  			case orange_pi_neo:
  				return write_to_ec(ORANGEPI_SENSOR_PWM_REG, val);
  			case aya_neo_2:
