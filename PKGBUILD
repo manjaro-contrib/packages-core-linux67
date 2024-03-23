@@ -10,7 +10,7 @@ _kernelname=-MANJARO
 pkgbase=linux${_basever}
 pkgname=("$pkgbase" "$pkgbase-headers")
 pkgver=6.7.10
-pkgrel=2
+pkgrel=3
 arch=('x86_64')
 url="https://www.kernel.org/"
 license=('GPL2')
@@ -44,10 +44,11 @@ source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}.tar.gz
         # OrangePi Neo patches
         0001-OrangePi-Neo-panel-orientation-quirk.patch
         # Fan support patches
-        0001-oxp-sensors-hwmon-Add-OrangePi-NEO.patch
-        0001-oxp-sensors-hwmon-Add-OneXPlayer-2-OneXFly.patch
         https://github.com/torvalds/linux/commit/692cf83.patch
-        0001-oxp-sensors-hwmon-Add-missing-AYANEO-devices.patch
+        0001-oxp-sensors-hwmon-Add-OrangePi-Neo-PWM-fan-control.patch
+        0002-oxp-sensors-hwmon-Add-OneXPlayer-2-and-OneXFly.patch
+        0003-oxp-sensors-hwmon-Add-new-AYANEO-models.patch
+        0004-oxp-sensors-hwmon-Add-GPD-Devices.patch
 )
 
 if [[ -z "$_rc" ]]; then
@@ -76,10 +77,11 @@ sha256sums=('c067d5b885194bd77cd3d2bc41bc2fa766bae37a70e90f031cb9ea4da5c84100'
             '5792a59a0c726a205ae1c1728700ea3e6385231cadc2cfdd2db08295b100638c'
             '7c948773d758418d8a436067265d678c444827562c46b9fced2ff31ced108481'
             'aa2ff6edca0177b864868fdc2752d3a0eaaf5b801bd17e5c59dfd78999226d83'
-            '98c672bb5fa2072b01cd76a9ebcef921f401b1287226764e135fc2895f67f55a'
-            '6bd7b355fbffdfd007c3ec6be6038118aa336bf270b722f08e598cb961eaa22f'
             '7aad8252ef1f98447b60304c4ddc1914f41c957847e07b0678760fbe034e7f19'
-            '98ea12a26355ca60b921ba043dacd3dd063321addb6f1fca483df258c3d232f6')
+            '0d45a3cbd182a3b35ec65170e8cd6d1b36ce681936a9886b2f1159e323645c82'
+            'b9790b05ede9e967eef63d8b3e2dfaa9140eb29c8791ed7a0ae4652ea18db5e3'
+            '8a3e1e3f132c8962f6ff93916f5fe25003df0346b1e5671bc00f54fb72368fbb'
+            '529222157083e14626b0baffce627c586f75957f3c04c17d75bad808677efafc')
 
 prepare() {
   cd "$_srcdir"
