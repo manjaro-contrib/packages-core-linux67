@@ -10,7 +10,7 @@ _kernelname=-MANJARO
 pkgbase=linux${_basever}
 pkgname=("$pkgbase" "$pkgbase-headers")
 pkgver=6.7.10
-pkgrel=3
+pkgrel=4
 arch=('x86_64')
 url="https://www.kernel.org/"
 license=('GPL2')
@@ -49,6 +49,7 @@ source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}.tar.gz
         0002-oxp-sensors-hwmon-Add-OneXPlayer-2-and-OneXFly.patch
         0003-oxp-sensors-hwmon-Add-new-AYANEO-models.patch
         0004-oxp-sensors-hwmon-Add-GPD-Devices.patch
+        0001-HID_I2C_DEVICE_ID_FOCALTECH_FTCS1000_MULTITOUCH-ignore-battery.patch
 )
 
 if [[ -z "$_rc" ]]; then
@@ -81,7 +82,8 @@ sha256sums=('c067d5b885194bd77cd3d2bc41bc2fa766bae37a70e90f031cb9ea4da5c84100'
             '0d45a3cbd182a3b35ec65170e8cd6d1b36ce681936a9886b2f1159e323645c82'
             'b9790b05ede9e967eef63d8b3e2dfaa9140eb29c8791ed7a0ae4652ea18db5e3'
             '8a3e1e3f132c8962f6ff93916f5fe25003df0346b1e5671bc00f54fb72368fbb'
-            'f71b714d58aa8f70a941278abb3ffb777df497c2a67858ae58c2d2d98471f24b')
+            'f71b714d58aa8f70a941278abb3ffb777df497c2a67858ae58c2d2d98471f24b'
+            '6ced45c693fd2d3d4fb8f27aca05bcfc64aa4809ab42431e5b6dcce21f3197bd')
 
 prepare() {
   cd "$_srcdir"
