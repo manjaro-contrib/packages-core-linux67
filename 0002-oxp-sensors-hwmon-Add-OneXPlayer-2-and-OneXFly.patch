@@ -1,17 +1,18 @@
-From fba12e82761a6e4609e902d313985d1dfee3ed0d Mon Sep 17 00:00:00 2001
+From 4afa83085dc9286974b169980d186cedd060d646 Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
-Date: Fri, 22 Mar 2024 15:45:17 -0700
+Date: Wed, 27 Mar 2024 18:50:22 -0700
 Subject: [PATCH 2/4] oxp-sensors: hwmon: Add OneXPlayer 2 and OneXFly
 
-Add OneXPlayer 2 series and OneXFly handhelds. The 2 series uses a new register for turbo button takeover.
-While at it, adjust formatting of some constants and reorder all cases alphabetically for consistency. Rename some
-constants for disambiguation.
+Add OneXPlayer 2 series and OneXFly handhelds. The 2 series uses a new register
+for turbo button takeover. While at it, adjust formatting of some constants and
+reorder all cases alphabetically for consistency. Rename some constants for
+disambiguation.
 ---
  drivers/hwmon/oxp-sensors.c | 90 ++++++++++++++++++++++++++++++-------
  1 file changed, 74 insertions(+), 16 deletions(-)
 
 diff --git a/drivers/hwmon/oxp-sensors.c b/drivers/hwmon/oxp-sensors.c
-index 0b139a7d96be..72b06c9e875f 100644
+index ebca28b4a215..cf8ba1cc6804 100644
 --- a/drivers/hwmon/oxp-sensors.c
 +++ b/drivers/hwmon/oxp-sensors.c
 @@ -47,6 +47,8 @@ enum oxp_board {
@@ -24,8 +25,8 @@ index 0b139a7d96be..72b06c9e875f 100644
  	oxp_mini_amd_a07,
  	oxp_mini_amd_pro,
 @@ -66,16 +68,16 @@ static enum oxp_board board;
- #define PWM_MODE_AUTO                   0x00 /* Value for fan auto mode */
- #define PWM_MODE_MANUAL                 0x01 /* Value for fan auto mode */
+ #define PWM_MODE_AUTO                   0x00
+ #define PWM_MODE_MANUAL                 0x01
  /* Turbo button takeover function
 - * Older boards have different values and EC registers
 + * Different boards have different values and EC registers
@@ -156,7 +157,7 @@ index 0b139a7d96be..72b06c9e875f 100644
  	default:
  		return -EINVAL;
  	}
-@@ -319,6 +365,8 @@ static int oxp_pwm_enable(void)
+@@ -320,6 +366,8 @@ static int oxp_pwm_enable(void)
  	case aya_neo_geek:
  	case oxp_mini_amd:
  	case oxp_mini_amd_a07:
@@ -183,7 +184,7 @@ index 0b139a7d96be..72b06c9e875f 100644
  			case oxp_mini_amd_pro:
  				return read_from_ec(OXP_SENSOR_FAN_REG, 2, val);
  			default:
-@@ -412,8 +464,10 @@ static int oxp_platform_read(struct device *dev, enum hwmon_sensor_types type,
+@@ -413,8 +465,10 @@ static int oxp_platform_read(struct device *dev, enum hwmon_sensor_types type,
  					return ret;
  				*val = (*val * 255) / 100;
  				break;
@@ -195,7 +196,7 @@ index 0b139a7d96be..72b06c9e875f 100644
  			default:
  				ret = read_from_ec(OXP_SENSOR_PWM_REG, 1, val);
  				if (ret)
-@@ -433,6 +487,8 @@ static int oxp_platform_read(struct device *dev, enum hwmon_sensor_types type,
+@@ -434,6 +488,8 @@ static int oxp_platform_read(struct device *dev, enum hwmon_sensor_types type,
  			case aya_neo_geek:
  			case oxp_mini_amd:
  			case oxp_mini_amd_a07:
@@ -204,7 +205,7 @@ index 0b139a7d96be..72b06c9e875f 100644
  			case oxp_mini_amd_pro:
  				return read_from_ec(OXP_SENSOR_PWM_ENABLE_REG, 1, val);
  			default:
-@@ -477,6 +533,8 @@ static int oxp_platform_write(struct device *dev, enum hwmon_sensor_types type,
+@@ -479,6 +535,8 @@ static int oxp_platform_write(struct device *dev, enum hwmon_sensor_types type,
  				val = (val * 100) / 255;
  				return write_to_ec(OXP_SENSOR_PWM_REG, val);
  			case aok_zoe_a1:

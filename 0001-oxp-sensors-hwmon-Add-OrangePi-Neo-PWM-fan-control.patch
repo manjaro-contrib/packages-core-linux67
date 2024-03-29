@@ -1,16 +1,18 @@
-From 84ca50ccd4b2b639799fbed2976dc5c2d172f1e0 Mon Sep 17 00:00:00 2001
+From 6821b23e3bb30da59a99273456147838f80231b0 Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
-Date: Fri, 22 Mar 2024 15:28:50 -0700
+Date: Wed, 27 Mar 2024 18:47:00 -0700
 Subject: [PATCH 1/4] oxp-sensors: hwmon: Add OrangePi Neo PWM fan control
 
-Adds OrangePi NEO handheld device. The OrangePi Neo uses different registers for PWM manual mode, set PWM, and read
-fan speed than previous devices. Valid PWM input and duty cycle is 1-255.
+Add OrangePi NEO handheld device. The OrangePi Neo uses different registers
+for PWM manual mode, set PWM, and read fan speed than previous devices. Valid
+PWM input and duty cycle is 1-244, we scale this to 1-155 to maintain
+compatibility with existing userspace tools.
 ---
- drivers/hwmon/oxp-sensors.c | 110 ++++++++++++++++++++++++++++++++----
- 1 file changed, 98 insertions(+), 12 deletions(-)
+ drivers/hwmon/oxp-sensors.c | 112 ++++++++++++++++++++++++++++++++----
+ 1 file changed, 100 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/hwmon/oxp-sensors.c b/drivers/hwmon/oxp-sensors.c
-index 8d3b0f86cc57..0b139a7d96be 100644
+index 8d3b0f86cc57..ebca28b4a215 100644
 --- a/drivers/hwmon/oxp-sensors.c
 +++ b/drivers/hwmon/oxp-sensors.c
 @@ -46,6 +46,7 @@ enum oxp_board {
@@ -36,8 +38,8 @@ index 8d3b0f86cc57..0b139a7d96be 100644
 +#define ORANGEPI_SENSOR_PWM_ENABLE_REG  0x40 /* PWM enable is 1 register long */
 +#define ORANGEPI_SENSOR_PWM_REG         0x38 /* PWM reading is 1 register long */
 +
-+#define PWM_MODE_AUTO                   0x00 /* Value for fan auto mode */
-+#define PWM_MODE_MANUAL                 0x01 /* Value for fan auto mode */
++#define PWM_MODE_AUTO                   0x00
++#define PWM_MODE_MANUAL                 0x01
  /* Turbo button takeover function
   * Older boards have different values and EC registers
   * for the same function
@@ -65,6 +67,7 @@ index 8d3b0f86cc57..0b139a7d96be 100644
 +		return write_to_ec(ORANGEPI_SENSOR_PWM_ENABLE_REG, PWM_MODE_MANUAL);
 +	case aok_zoe_a1:
 +	case aya_neo_2:
++	case aya_neo_air:
 +	case aya_neo_air_plus_mendo:
 +	case aya_neo_air_pro:
 +	case aya_neo_geek:
@@ -75,7 +78,6 @@ index 8d3b0f86cc57..0b139a7d96be 100644
 +	default:
 +		return -EINVAL;
 +	}
-+
  }
  
  static int oxp_pwm_disable(void)
@@ -100,7 +102,7 @@ index 8d3b0f86cc57..0b139a7d96be 100644
  }
  
  /* Callbacks for hwmon interface */
-@@ -326,7 +370,23 @@ static int oxp_platform_read(struct device *dev, enum hwmon_sensor_types type,
+@@ -326,7 +370,22 @@ static int oxp_platform_read(struct device *dev, enum hwmon_sensor_types type,
  	case hwmon_fan:
  		switch (attr) {
  		case hwmon_fan_input:
@@ -121,11 +123,10 @@ index 8d3b0f86cc57..0b139a7d96be 100644
 +			default:
 +				break;
 +			}
-+
  		default:
  			break;
  		}
-@@ -334,10 +394,12 @@ static int oxp_platform_read(struct device *dev, enum hwmon_sensor_types type,
+@@ -334,10 +393,14 @@ static int oxp_platform_read(struct device *dev, enum hwmon_sensor_types type,
  	case hwmon_pwm:
  		switch (attr) {
  		case hwmon_pwm_input:
@@ -137,11 +138,13 @@ index 8d3b0f86cc57..0b139a7d96be 100644
 +				ret = read_from_ec(ORANGEPI_SENSOR_PWM_REG, 1, val);
 +				if (ret)
 +					return ret;
++				/* scale from range [1-244] */
++				*val = ((*val - 1) * 254 / 243) + 1;
 +				break;
  			case aya_neo_2:
  			case aya_neo_air:
  			case aya_neo_air_plus_mendo:
-@@ -345,16 +407,38 @@ static int oxp_platform_read(struct device *dev, enum hwmon_sensor_types type,
+@@ -345,16 +408,37 @@ static int oxp_platform_read(struct device *dev, enum hwmon_sensor_types type,
  			case aya_neo_geek:
  			case oxp_mini_amd:
  			case oxp_mini_amd_a07:
@@ -177,20 +180,21 @@ index 8d3b0f86cc57..0b139a7d96be 100644
 +			default:
 +				break;
 +			}
-+
  		default:
  			break;
  		}
-@@ -381,6 +465,8 @@ static int oxp_platform_write(struct device *dev, enum hwmon_sensor_types type,
+@@ -381,6 +465,10 @@ static int oxp_platform_write(struct device *dev, enum hwmon_sensor_types type,
  			if (val < 0 || val > 255)
  				return -EINVAL;
  			switch (board) {
 +			case orange_pi_neo:
++				/* scale to range [1-244] */
++				val = ((val - 1) * 243 / 254) + 1;
 +				return write_to_ec(ORANGEPI_SENSOR_PWM_REG, val);
  			case aya_neo_2:
  			case aya_neo_air:
  			case aya_neo_air_plus_mendo:
-@@ -389,13 +475,13 @@ static int oxp_platform_write(struct device *dev, enum hwmon_sensor_types type,
+@@ -389,13 +477,13 @@ static int oxp_platform_write(struct device *dev, enum hwmon_sensor_types type,
  			case oxp_mini_amd:
  			case oxp_mini_amd_a07:
  				val = (val * 100) / 255;

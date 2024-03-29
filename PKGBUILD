@@ -10,7 +10,7 @@ _kernelname=-MANJARO
 pkgbase=linux${_basever}
 pkgname=("$pkgbase" "$pkgbase-headers")
 pkgver=6.7.11
-pkgrel=1
+pkgrel=3
 arch=('x86_64')
 url="https://www.kernel.org/"
 license=('GPL2')
@@ -48,8 +48,10 @@ source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}.tar.gz
         0001-oxp-sensors-hwmon-Add-OrangePi-Neo-PWM-fan-control.patch
         0002-oxp-sensors-hwmon-Add-OneXPlayer-2-and-OneXFly.patch
         0003-oxp-sensors-hwmon-Add-new-AYANEO-models.patch
-        0004-oxp-sensors-hwmon-Add-GPD-Devices.patch
-        0001-HID_I2C_DEVICE_ID_FOCALTECH_FTCS1000_MULTITOUCH-ignore-battery.patch
+        0004-oxp-sensors-hwmon-Add-GPD-Win-Mini.patch
+        # Add patches for Touchpad debugging
+        0001-hid.patch::https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git/patch/drivers/hid/i2c-hid?id=f023605d1de6f150d9266747a2630f029956041f
+        0002-hid.patch::https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git/patch/drivers/hid/i2c-hid?id=96d3098db835d58649b73a5788898bd7672a319b
 )
 
 if [[ -z "$_rc" ]]; then
@@ -79,11 +81,12 @@ sha256sums=('c067d5b885194bd77cd3d2bc41bc2fa766bae37a70e90f031cb9ea4da5c84100'
             '7c948773d758418d8a436067265d678c444827562c46b9fced2ff31ced108481'
             'aa2ff6edca0177b864868fdc2752d3a0eaaf5b801bd17e5c59dfd78999226d83'
             '7aad8252ef1f98447b60304c4ddc1914f41c957847e07b0678760fbe034e7f19'
-            '0d45a3cbd182a3b35ec65170e8cd6d1b36ce681936a9886b2f1159e323645c82'
-            'b9790b05ede9e967eef63d8b3e2dfaa9140eb29c8791ed7a0ae4652ea18db5e3'
-            '8a3e1e3f132c8962f6ff93916f5fe25003df0346b1e5671bc00f54fb72368fbb'
-            'f71b714d58aa8f70a941278abb3ffb777df497c2a67858ae58c2d2d98471f24b'
-            '6ced45c693fd2d3d4fb8f27aca05bcfc64aa4809ab42431e5b6dcce21f3197bd')
+            'c5906e9afc379a45bf39e9410a3c02f70d33f5fea9bf049ac7d44a83c0152c12'
+            'e14bf6add7e20359b549ead938c9698bda4f88163041c3b2e09cf0aca8055a0c'
+            '122d5e0ea8fc2c867cec0bf5d90c7da70c5541f4881781926d761f909ecd2649'
+            'b84ef8f5907cb35d89b05da7d638a469bac01bb10edc3373497d5feb630a68e6'
+            '7669d047f22f7f04c2e94d59ddec4d745783e43f46cf6fa40e49eee8ea80323d'
+            '49499e42c8eb0f9ba70ff790c25bf04ea218d4d6bc345f5ad4c249d1c0355233')
 
 prepare() {
   cd "$_srcdir"

@@ -1,15 +1,15 @@
-From 28e95f4fda7f2f567136c74cd26abb83f7023958 Mon Sep 17 00:00:00 2001
+From 62fdae061c9a78c3db6d9af75a1f8abf0b7fd84e Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
-Date: Fri, 22 Mar 2024 15:47:09 -0700
+Date: Wed, 27 Mar 2024 18:52:28 -0700
 Subject: [PATCH 3/4] oxp-sensors: hwmon: Add new AYANEO models
 
-Adds support for AYANEO 2s, air 1s, geek 1s, and kun models.
+Add support for AYANEO 2s, air 1s, geek 1s, and kun models.
 ---
  drivers/hwmon/oxp-sensors.c | 56 +++++++++++++++++++++++++++++++++++++
  1 file changed, 56 insertions(+)
 
 diff --git a/drivers/hwmon/oxp-sensors.c b/drivers/hwmon/oxp-sensors.c
-index 72b06c9e875f..ee1bba4b2776 100644
+index cf8ba1cc6804..983274c2500a 100644
 --- a/drivers/hwmon/oxp-sensors.c
 +++ b/drivers/hwmon/oxp-sensors.c
 @@ -42,10 +42,14 @@ static bool unlock_global_acpi_lock(void)
@@ -76,12 +76,13 @@ index 72b06c9e875f..ee1bba4b2776 100644
  	{
  		.matches = {
  			DMI_MATCH(DMI_BOARD_VENDOR, "OrangePi"),
-@@ -360,9 +392,13 @@ static int oxp_pwm_enable(void)
+@@ -360,10 +392,14 @@ static int oxp_pwm_enable(void)
  		return write_to_ec(ORANGEPI_SENSOR_PWM_ENABLE_REG, PWM_MODE_MANUAL);
  	case aok_zoe_a1:
  	case aya_neo_2:
 +	case aya_neo_2s:
-+	case aya_neo_air:
+ 	case aya_neo_air:
++	case aya_neo_air_1s:
  	case aya_neo_air_plus_mendo:
  	case aya_neo_air_pro:
  	case aya_neo_geek:
@@ -120,8 +121,8 @@ index 72b06c9e875f..ee1bba4b2776 100644
  			case oxp_mini_amd:
  			case oxp_mini_amd_a07:
  			case oxp_2:
-@@ -453,10 +497,14 @@ static int oxp_platform_read(struct device *dev, enum hwmon_sensor_types type,
- 					return ret;
+@@ -454,10 +498,14 @@ static int oxp_platform_read(struct device *dev, enum hwmon_sensor_types type,
+ 				*val = ((*val - 1) * 254 / 243) + 1;
  				break;
  			case aya_neo_2:
 +			case aya_neo_2s:
@@ -135,7 +136,7 @@ index 72b06c9e875f..ee1bba4b2776 100644
  			case oxp_mini_amd:
  			case oxp_mini_amd_a07:
  				ret = read_from_ec(OXP_SENSOR_PWM_REG, 1, val);
-@@ -481,10 +529,14 @@ static int oxp_platform_read(struct device *dev, enum hwmon_sensor_types type,
+@@ -482,10 +530,14 @@ static int oxp_platform_read(struct device *dev, enum hwmon_sensor_types type,
  				return read_from_ec(ORANGEPI_SENSOR_PWM_ENABLE_REG, 1, val);
  			case aok_zoe_a1:
  			case aya_neo_2:
@@ -150,8 +151,8 @@ index 72b06c9e875f..ee1bba4b2776 100644
  			case oxp_mini_amd:
  			case oxp_mini_amd_a07:
  			case oxp_2:
-@@ -524,10 +576,14 @@ static int oxp_platform_write(struct device *dev, enum hwmon_sensor_types type,
- 			case orange_pi_neo:
+@@ -526,10 +578,14 @@ static int oxp_platform_write(struct device *dev, enum hwmon_sensor_types type,
+ 				val = ((val - 1) * 243 / 254) + 1;
  				return write_to_ec(ORANGEPI_SENSOR_PWM_REG, val);
  			case aya_neo_2:
 +			case aya_neo_2s:
