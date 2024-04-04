@@ -16,6 +16,7 @@ url="https://www.kernel.org/"
 license=('GPL2')
 makedepends=(bc docbook-xsl libelf pahole python-sphinx git inetutils kmod xmlto cpio perl tar xz)
 options=('!strip')
+install=EOL.install
 source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}.tar.gz
         https://www.kernel.org/pub/linux/kernel/v6.x/patch-${pkgver}.xz
         config
@@ -27,10 +28,10 @@ source=(https://git.kernel.org/torvalds/t/linux-${_basekernel}.tar.gz
         # Realtek patch
         0999-patch_realtek.patch
         # ROG ALLY Patches
-        v14.7-0001-HID-asus-fix-more-n-key-report-descriptors-if-.patch
-        v14.7-0002-HID-asus-make-asus_kbd_init-generic-remove-rog.patch
-        v14.7-0003-HID-asus-add-ROG-Ally-N-Key-ID-and-keycodes.patch
-        v14.7-0004-HID-asus-add-ROG-Ally-xpad-settings.patch
+        v14.8-0001-HID-asus-fix-more-n-key-report-descriptors-if-.patch
+        v14.8-0002-HID-asus-make-asus_kbd_init-generic-remove-rog.patch
+        v14.8-0003-HID-asus-add-ROG-Ally-N-Key-ID-and-keycodes.patch
+        v14.8-0004-HID-asus-add-ROG-Ally-xpad-settings.patch
         0007-mt7921e_Perform_FLR_to_recovery_the_device.patch
         # Additional ALLY patches
         ROG-ALLY-NCT6775-PLATFORM.patch
